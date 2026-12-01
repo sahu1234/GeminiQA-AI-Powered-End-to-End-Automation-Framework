@@ -2,11 +2,6 @@ import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../base/BasePage';
 import { APP_ROUTES } from '../constants/appConstants';
 
-/**
- * CheckoutPage covers /checkout.
- * Note: /checkout requires an authenticated session with cart items.
- * Verify address container ids (#address_delivery, #address_invoice) in a live session before enabling E2E checkout tests.
- */
 export class CheckoutPage extends BasePage {
   readonly deliveryAddressBox: Locator;
   readonly billingAddressBox: Locator;
@@ -27,6 +22,8 @@ export class CheckoutPage extends BasePage {
 
   async placeOrderWithComment(comment: string): Promise<void> {
     await this.fill(this.orderCommentTextarea, comment);
+    await this.placeOrderLink.scrollIntoViewIfNeeded();
     await this.click(this.placeOrderLink);
+    await this.page.waitForURL(/\/payment/);
   }
 }

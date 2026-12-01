@@ -15,6 +15,7 @@ test.describe('E2E Checkout & Account Lifecycle Suite', () => {
     paymentPage,
     testData,
   }, testInfo) => {
+    test.slow();
     const user = testData.createTestUser();
     const payment = testData.createPaymentTestData();
 

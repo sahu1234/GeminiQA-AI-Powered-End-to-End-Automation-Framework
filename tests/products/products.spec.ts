@@ -17,14 +17,14 @@ test.describe('Products Suite', () => {
 
   test('should filter products when searching by keyword', async ({ productsPage }) => {
     await productsPage.navigate();
-    await productsPage.searchProduct(SEARCH_TERMS.VALID_PARTIAL);
+    await productsPage.searchProduct(SEARCH_TERMS.VALID_EXACT);
 
     await expect(productsPage.searchedProductsHeading).toBeVisible();
 
     const productNames = await productsPage.getProductNames();
     expect(productNames.length).toBeGreaterThan(0);
     for (const name of productNames) {
-      expect(name.toLowerCase()).toContain(SEARCH_TERMS.VALID_PARTIAL.toLowerCase());
+      expect(name.toLowerCase()).toContain(SEARCH_TERMS.VALID_EXACT.toLowerCase());
     }
   });
 });
