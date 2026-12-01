@@ -43,6 +43,7 @@ jobs:
         env:
           BASE_URL: ${{ vars.BASE_URL || 'https://automationexercise.com' }}
           HEADLESS: 'true'
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/results.json
         run: npx playwright test --project=${{ matrix.project }} --reporter=blob,list,json
 
       - name: Analyze failures with Gemini AI (optional)

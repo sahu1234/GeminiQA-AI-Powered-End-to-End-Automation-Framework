@@ -10,6 +10,14 @@ import { PaymentPage } from '../pages/PaymentPage';
 import { testDataFactory, TestDataFactory } from '../data/testDataFactory';
 import { logger } from '../utils/logger';
 
+const BLOCKED_AD_HOSTS = [
+  'googlesyndication.com',
+  'doubleclick.net',
+  'googleadservices.com',
+  'adservice.google.com',
+  'fundingchoicesmessages.google.com',
+] as const;
+
 export interface GeminiQAFixtures {
   homePage: HomePage;
   loginPage: LoginPage;
@@ -28,6 +36,11 @@ export const test = base.extend<GeminiQAFixtures>({
     async ({ page }, use, testInfo) => {
       const consoleErrors: string[] = [];
       const pageErrors: string[] = [];
+
+      await page.route(
+        (url) => BLOCKED_AD_HOSTS.some((host) => url.hostname.includes(host)),
+        (route) => route.abort()
+      );
 
       const onConsole = (msg: { type: () => string; text: () => string }): void => {
         if (msg.type() === 'error') {
