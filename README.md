@@ -14,6 +14,31 @@
 
 **GeminiQA** is an automated website testing project built to verify an entire online shopping experience—from opening the homepage to checking out and downloading an invoice—without manual clicking. It tests [Automation Exercise](https://automationexercise.com/) across **Chrome, Firefox, and Safari** and pairs reliable browser automation with **Google Gemini AI** to help design new tests and explain failures in plain language.
 
+## Live Test Execution Dashboard
+
+<p>
+  <a href="https://sahu1234.github.io/GeminiQA-AI-Powered-End-to-End-Automation-Framework/">
+    <img src="https://img.shields.io/badge/Live_Dashboard-Playwright_HTML_Report-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Live Playwright Dashboard" />
+  </a>
+  <a href="https://github.com/sahu1234/GeminiQA-AI-Powered-End-to-End-Automation-Framework/actions/workflows/playwright.yml">
+    <img src="https://github.com/sahu1234/GeminiQA-AI-Powered-End-to-End-Automation-Framework/actions/workflows/playwright.yml/badge.svg" alt="CI Status" />
+  </a>
+</p>
+
+> Click **Live Dashboard** above to open the latest unified **Chromium + Firefox + WebKit** Playwright HTML report, including step-by-step traces, screenshots, and video recordings on failures.
+
+### Suite & Cross-Browser Coverage
+
+| Test Suite | Scenarios | Chromium | Firefox | WebKit | What It Verifies |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Smoke** (`tests/smoke/homepage.spec.ts`) | 2 | ✅ | ✅ | ✅ | Homepage load, core sections, all 8 nav links |
+| **Authentication** (`tests/authentication/login.spec.ts`) | 2 | ✅ | ✅ | ✅ | Login/signup form rendering, invalid login error |
+| **Products** (`tests/products/products.spec.ts`) | 2 | ✅ | ✅ | ✅ | All products listing, keyword search filtering |
+| **Shopping Cart** (`tests/cart/cart.spec.ts`) | 5 | ✅ | ✅ | ✅ | Hover add-to-cart, modal flow, price math, qty = 4, remove & empty cart |
+| **E2E Checkout** (`tests/checkout/e2e-checkout.spec.ts`) | 2 | ✅ | ✅ | ✅ | Registration, checkout addresses, dummy payment, invoice `.txt` download, logout & account deletion |
+| **Total** | **13 × 3 = 39** | **13** | **13** | **13** | Full cross-browser E2E coverage |
+
+
 ## What This Project Does (In Plain English)
 
 Think of GeminiQA as an **automated mystery shopper** combined with an **AI assistant**:
