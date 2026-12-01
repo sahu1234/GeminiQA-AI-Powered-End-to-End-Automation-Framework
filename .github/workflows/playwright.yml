@@ -7,6 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   playwright-e2e:
     name: E2E (${{ matrix.project }})
@@ -40,7 +43,7 @@ jobs:
         env:
           BASE_URL: ${{ vars.BASE_URL || 'https://automationexercise.com' }}
           HEADLESS: 'true'
-        run: npx playwright test --project=${{ matrix.project }}
+        run: npx playwright test --project=${{ matrix.project }} --reporter=blob,list,json
 
       - name: Analyze failures with Gemini AI (optional)
         if: failure() && env.GEMINI_API_KEY != ''
@@ -48,13 +51,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run ai:analyze
 
-      - name: Upload Playwright HTML report (${{ matrix.project }})
+      - name: Upload blob report (${{ matrix.project }})
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report-${{ matrix.project }}
-          path: playwright-report/
-          retention-days: 14
+          name: blob-report-${{ matrix.project }}
+          path: blob-report/
+          retention-days: 7
 
       - name: Upload test results & diagnostics (${{ matrix.project }})
         uses: actions/upload-artifact@v4
@@ -63,3 +66,39 @@ jobs:
           name: test-results-${{ matrix.project }}
           path: test-results/
           retention-days: 14
+
+  publish-report:
+    name: Merge & Deploy Dashboard
+    if: ${{ !cancelled() }}
+    needs: playwright-e2e
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download all blob reports
+        uses: actions/download-artifact@v4
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: Merge Playwright HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Deploy HTML Dashboard to GitHub Pages
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./playwright-report
+          force_orphan: true
